@@ -94,32 +94,36 @@ export function isValidHm(s: string): boolean {
 
 /** Display helpers (locale-aware) */
 export function formatDateTime(d: Date | string | null | undefined, locale = "en"): string {
-  if (!d) return "";
+  const date = d ? new Date(d) : null;
+  if (!date || Number.isNaN(date.getTime())) return "";
   return new Intl.DateTimeFormat(locale === "hi" ? "hi-IN" : "en-IN", {
     timeZone: TZ,
     day: "numeric",
     month: "short",
     hour: "numeric",
     minute: "2-digit",
-  }).format(new Date(d));
+  }).format(date);
 }
 
 export function formatTime(d: Date | string | null | undefined, locale = "en"): string {
-  if (!d) return "";
+  const date = d ? new Date(d) : null;
+  if (!date || Number.isNaN(date.getTime())) return "";
   return new Intl.DateTimeFormat(locale === "hi" ? "hi-IN" : "en-IN", {
     timeZone: TZ,
     hour: "numeric",
     minute: "2-digit",
-  }).format(new Date(d));
+  }).format(date);
 }
 
 export function formatDate(dateStr: string | null | undefined, locale = "en"): string {
   if (!dateStr) return "";
   const [y, m, d] = dateStr.split("-").map(Number);
+  const date = new Date(Date.UTC(y, m - 1, d));
+  if (Number.isNaN(date.getTime())) return "";
   return new Intl.DateTimeFormat(locale === "hi" ? "hi-IN" : "en-IN", {
     timeZone: "UTC",
     day: "numeric",
     month: "short",
     year: "numeric",
-  }).format(new Date(Date.UTC(y, m - 1, d)));
+  }).format(date);
 }

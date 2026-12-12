@@ -22,8 +22,22 @@ const migrationsFolder = path.join(process.cwd(), "db", "migrations");
 export function connect(): Connection {
   const url = process.env.DATABASE_URL;
   if (url) {
-    // prepare:false is required by Supabase's transaction pooler.
-    const client = postgres(url, { prepare: false, max: 5 });
+    const client = postgres(url, {
+      // Required by Supabase's transaction pooler.
+      prepare: false,
+      max: 5,
+      // One query per connection at a time. Pipelining several queries on one socket
+      // through the Supabase pooler left server connections stuck mid-query and
+      // requests hanging until Vercel's 300 s timeout.
+      max_pipeline: 1,
+      // Vercel suspends idle function instances, which silently kills their sockets.
+      // Close idle connections early and recycle old ones so a resumed instance opens
+      // fresh connections instead of waiting forever on dead ones.
+      idle_timeout: 10,
+      max_lifetime: 60 * 5,
+      connect_timeout: 10,
+      keep_alive: 30,
+    });
     const db = drizzlePg(client, { schema });
     return {
       db,
