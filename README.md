@@ -67,3 +67,5 @@ lib/                auth, permissions (pure, unit-tested), attendance rules, rec
 messages/en.json, hi.json   all interface text (a test checks both languages have the same keys)
 tests/unit, tests/e2e
 ```
+
+ok
