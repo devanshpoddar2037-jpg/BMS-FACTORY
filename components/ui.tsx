@@ -98,7 +98,7 @@ export function Checkbox({ label, ...props }: ComponentProps<"input"> & { label:
 }
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("border border-slate-300 border-t-[3px] border-t-slate-900 bg-white", className)} {...props} />;
+  return <div data-card="" className={cn("border border-slate-300 border-t-[3px] border-t-slate-900 bg-white", className)} {...props} />;
 }
 
 export function CardHeader({ title, action, sub }: { title: ReactNode; action?: ReactNode; sub?: ReactNode }) {
