@@ -388,7 +388,12 @@
     "locating": "Getting location…",
     "saving": "Saving…",
     "doneForToday": "You're checked out for today. See you tomorrow.",
-    "locationNote": "Your location is checked when you tap"
+    "locationNote": "Your location is checked when you tap",
+    "geoDenied": "Location is blocked for this site. Tap the icon next to the web address and allow Location, and check that Location is turned on in your phone settings. Then try again.",
+    "geoUnavailable": "Your phone couldn't find your location. Turn on Location (GPS) in your phone settings, or step outside or near a window, and try again.",
+    "geoTimeout": "Finding your location took too long. Step outside or near a window and try again.",
+    "geoUnsupported": "This browser can't share your location. Open the app in Chrome or Safari.",
+    "flaggedNote": "You were checked in without a location, so your supervisor will review this check-in."
   },
   "home": {
     "pinChanged": "Your new PIN is saved.",

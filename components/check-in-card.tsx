@@ -5,21 +5,45 @@ import { useTranslations } from "next-intl";
 import { LogIn, LogOut, MapPin } from "lucide-react";
 import { checkIn, checkOut } from "@/app/(app)/attendance/actions";
 import type { ActionState } from "@/lib/action-state";
-import { Badge } from "./ui";
+import { Alert, Badge } from "./ui";
 import { FormMessage } from "./form-bits";
 
-type Pos = { lat: number; lng: number; accuracy: number | null } | null;
+type Pos = { lat: number; lng: number; accuracy: number | null };
+type GeoError = "denied" | "unavailable" | "timeout" | "unsupported";
+type GeoResult = { pos: Pos; error?: undefined } | { pos: null; error: GeoError };
 
-function getPosition(): Promise<Pos> {
+function readPosition(options: PositionOptions): Promise<GeoResult> {
   return new Promise((resolve) => {
-    if (!("geolocation" in navigator)) return resolve(null);
     navigator.geolocation.getCurrentPosition(
-      (p) => resolve({ lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy }),
-      () => resolve(null),
-      { enableHighAccuracy: true, timeout: 15000, maximumAge: 30000 },
+      (p) => resolve({ pos: { lat: p.coords.latitude, lng: p.coords.longitude, accuracy: p.coords.accuracy } }),
+      (e) =>
+        resolve({
+          pos: null,
+          error: e.code === e.PERMISSION_DENIED ? "denied" : e.code === e.TIMEOUT ? "timeout" : "unavailable",
+        }),
+      options,
     );
   });
 }
+
+/**
+ * Precise GPS first. Indoors (sheds, tanks, concrete) a precise fix often never arrives, so on a
+ * timeout or "unavailable" try once more with network/Wi-Fi location, which is quicker and usually
+ * still well inside the factory radius. A blocked permission is not retried: it can't succeed.
+ */
+async function getPosition(): Promise<GeoResult> {
+  if (!("geolocation" in navigator)) return { pos: null, error: "unsupported" };
+  const first = await readPosition({ enableHighAccuracy: true, timeout: 12000, maximumAge: 30000 });
+  if (first.pos || first.error === "denied") return first;
+  return readPosition({ enableHighAccuracy: false, timeout: 15000, maximumAge: 120000 });
+}
+
+const geoMessageKey = {
+  denied: "geoDenied",
+  unavailable: "geoUnavailable",
+  timeout: "geoTimeout",
+  unsupported: "geoUnsupported",
+} as const;
 
 export function CheckInCard({
   state,
@@ -39,15 +63,19 @@ export function CheckInCard({
   const [pending, start] = useTransition();
   const [phase, setPhase] = useState<"idle" | "locating" | "saving">("idle");
   const [result, setResult] = useState<ActionState | undefined>();
+  const [geoError, setGeoError] = useState<GeoError | null>(null);
 
   function run(kind: "in" | "out") {
     setResult(undefined);
+    setGeoError(null);
     start(async () => {
       setPhase("locating");
-      const pos = await getPosition();
+      const { pos, error } = await getPosition();
       setPhase("saving");
       const r = kind === "in" ? await checkIn(pos) : await checkOut(pos);
       setResult(r);
+      // Tell people why their location wasn't used, whether or not the check-in went through.
+      setGeoError(error ?? null);
       setPhase("idle");
     });
   }
@@ -68,11 +96,11 @@ export function CheckInCard({
         <dl className="mb-5 grid grid-cols-2 border-y border-white/20">
           <div className="py-3 pr-3">
             <dt className="text-sm text-white/60">{t("in")}</dt>
-            <dd className="figure text-4xl">{checkInTime ?? "—"}</dd>
+            <dd className="figure whitespace-nowrap text-[clamp(1.5rem,7vw,2.25rem)]">{checkInTime ?? "—"}</dd>
           </div>
           <div className="border-l border-white/20 py-3 pl-4">
             <dt className="text-sm text-white/60">{t("out")}</dt>
-            <dd className="figure text-4xl">{checkOutTime ?? "—"}</dd>
+            <dd className="figure whitespace-nowrap text-[clamp(1.5rem,7vw,2.25rem)]">{checkOutTime ?? "—"}</dd>
           </div>
         </dl>
       )}
@@ -107,8 +135,14 @@ export function CheckInCard({
         </p>
       )}
       {result && (
-        <div className="mt-4">
+        <div className="mt-4 space-y-2">
           <FormMessage state={result} />
+          {geoError && (
+            <Alert tone="amber">
+              <span className="block">{t(geoMessageKey[geoError])}</span>
+              {result.success && <span className="mt-1 block font-normal">{t("flaggedNote")}</span>}
+            </Alert>
+          )}
         </div>
       )}
     </section>
