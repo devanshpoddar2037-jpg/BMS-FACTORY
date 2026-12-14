@@ -50,7 +50,7 @@ export default async function NotificationsPage() {
             {rows.map((n) => (
               <li key={n.id}>
                 <a href={`/notifications/${n.id}`} className={cn("flex gap-3 px-4 py-3 hover:bg-slate-50", !n.readAt && "bg-brand-50/50")}>
-                  <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.readAt ? "bg-transparent" : "bg-brand-600")} />
+                  <span className={cn("mt-1.5 size-2 shrink-0 rounded-full", n.readAt ? "bg-transparent" : "bg-signal")} />
                   <span className="min-w-0">
                     <span className={cn("block text-sm", !n.readAt && "font-medium")}>{message(n.type, n.params)}</span>
                     <span className="text-xs text-slate-500">{formatDateTime(n.createdAt, locale)}</span>

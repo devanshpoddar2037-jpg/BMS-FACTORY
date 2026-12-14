@@ -74,7 +74,7 @@ export function TaskForm({
       </div>
 
       {!task && (
-        <fieldset className="space-y-3 rounded-lg bg-slate-50 p-3 ring-1 ring-slate-200">
+        <fieldset className="space-y-3 bg-slate-50 p-3 ring-1 ring-slate-200">
           <Field label={t("repeat")} htmlFor="repeat">
             <Select id="repeat" name="repeat" value={repeat} onChange={(e) => setRepeat(e.target.value)}>
               <option value="none">{t("repeatNone")}</option>

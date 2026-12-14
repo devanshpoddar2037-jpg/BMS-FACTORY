@@ -40,7 +40,7 @@ export function SideNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   const t = useTranslations("nav");
   return (
-    <nav className="space-y-1">
+    <nav>
       {items.map(({ key, href }) => {
         const Icon = icons[key];
         const active = isActive(pathname, href);
@@ -50,8 +50,8 @@ export function SideNav({ items }: { items: NavItem[] }) {
             href={href}
             aria-current={active ? "page" : undefined}
             className={cn(
-              "flex items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium",
-              active ? "bg-brand-50 text-brand-800" : "text-slate-700 hover:bg-slate-100",
+              "flex items-center gap-3 border-l-4 py-2.5 pl-4 pr-3 text-[15px] font-medium",
+              active ? "border-signal bg-white/10 text-white" : "border-transparent text-white/70 hover:bg-white/5 hover:text-white",
             )}
           >
             <Icon className="size-5" aria-hidden />
@@ -67,7 +67,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   const t = useTranslations("nav");
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 border-t border-slate-200 bg-white pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav className="fixed inset-x-0 bottom-0 z-20 bg-slate-900 pb-[env(safe-area-inset-bottom)] lg:hidden">
       <div className="mx-auto grid max-w-lg" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map(({ key, href }) => {
           const Icon = icons[key];
@@ -78,12 +78,12 @@ export function BottomNav({ items }: { items: NavItem[] }) {
               href={href}
               aria-current={active ? "page" : undefined}
               className={cn(
-                "flex flex-col items-center gap-1 py-2 text-xs font-medium",
-                active ? "text-brand-700" : "text-slate-500",
+                "flex min-w-0 flex-col items-center gap-1 border-t-4 pb-2 pt-1.5 text-[11px] font-medium",
+                active ? "border-signal text-white" : "border-transparent text-white/60",
               )}
             >
               <Icon className="size-6" aria-hidden />
-              {t(key)}
+              <span className="max-w-full truncate">{t(key)}</span>
             </Link>
           );
         })}
@@ -95,13 +95,13 @@ export function BottomNav({ items }: { items: NavItem[] }) {
 export function MenuList({ items }: { items: NavItem[] }) {
   const t = useTranslations("nav");
   return (
-    <ul className="divide-y divide-slate-100">
+    <ul className="divide-y divide-slate-200">
       {items.map(({ key, href }) => {
         const Icon = icons[key];
         return (
           <li key={key}>
-            <Link href={href} className="flex items-center gap-3 px-4 py-3.5 text-slate-800 hover:bg-slate-50">
-              <Icon className="size-5 text-slate-500" aria-hidden />
+            <Link href={href} className="flex items-center gap-3 px-4 py-4 text-[15px] font-medium text-slate-900 hover:bg-slate-50">
+              <Icon className="size-5 text-slate-900" aria-hidden />
               {t(key)}
             </Link>
           </li>

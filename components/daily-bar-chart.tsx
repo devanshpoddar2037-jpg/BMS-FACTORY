@@ -7,10 +7,10 @@ import { Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis
  * the brand accent and earlier days sit in a neutral step, so the latest figure reads first.
  * Values shown on hover; a table view sits under it for exact numbers.
  */
-const ACCENT = "#1d40d8"; // brand-700
-const PAST = "#cbd5e1"; // slate-300
-const TEXT_SECONDARY = "#64748b"; // slate-500
-const GRID = "#e2e8f0"; // slate-200
+const ACCENT = "#e4002b"; // signal red: today / latest day
+const PAST = "#111111"; // ink: earlier days
+const TEXT_SECONDARY = "#6b6b6b"; // slate-500
+const GRID = "#dcdcdc"; // slate-200
 
 export function DailyBarChart({
   data,
@@ -45,7 +45,7 @@ export function DailyBarChart({
   return (
     <div>
       {hasData ? (
-        <div className={`${heightClass} w-full [&_.recharts-cartesian-axis-tick_text]:font-mono`}>
+        <div className={`${heightClass} w-full [&_.recharts-cartesian-axis-tick_text]:[font-variant-numeric:tabular-nums]`}>
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 8, right: 8, bottom: 0, left: 0 }} barCategoryGap="20%">
               <CartesianGrid vertical={false} stroke={GRID} />
@@ -68,14 +68,14 @@ export function DailyBarChart({
                 allowDecimals={false}
               />
               <Tooltip
-                cursor={{ fill: "rgba(15,23,42,0.04)" }}
+                cursor={{ fill: "rgba(0,0,0,0.05)" }}
                 content={({ active, payload }) => {
                   if (!active || !payload?.length) return null;
                   const p = payload[0].payload as { date: string; value: number };
                   return (
-                    <div className="rounded-lg bg-white px-3 py-2 text-xs shadow-md ring-1 ring-slate-200">
-                      <p className="text-slate-500">{label(p.date)}</p>
-                      <p className="mt-0.5 flex items-center gap-1.5 font-semibold text-slate-900">
+                    <div className="bg-slate-900 px-3 py-2 text-xs text-white">
+                      <p className="text-white/60">{label(p.date)}</p>
+                      <p className="figure mt-0.5 flex items-center gap-1.5 text-sm">
                         <span className="inline-block size-2 rounded-sm" style={{ background: ACCENT }} />
                         {nf.format(p.value)} {unit}
                       </p>
@@ -83,7 +83,7 @@ export function DailyBarChart({
                   );
                 }}
               />
-              <Bar dataKey="value" fill={ACCENT} radius={[4, 4, 0, 0]} maxBarSize={28} isAnimationActive={false}>
+              <Bar dataKey="value" fill={PAST} radius={0} maxBarSize={28} isAnimationActive={false}>
                 {highlightLast && data.map((d, i) => <Cell key={d.date} fill={i === lastWithData ? ACCENT : PAST} />)}
               </Bar>
             </BarChart>

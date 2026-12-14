@@ -11,21 +11,26 @@ export default async function LoginPage() {
   if (await getCurrentUser()) redirect("/");
   const t = await getTranslations("login");
   return (
-    <main className="flex min-h-dvh flex-col items-center justify-center px-4 py-10">
-      <div className="absolute right-4 top-4">
-        <LanguageToggle />
-      </div>
-      <div className="w-full max-w-sm">
-        <div className="mb-8 text-center">
-          <div className="mx-auto mb-3 flex size-14 items-center justify-center rounded-2xl bg-brand-700 text-xl font-semibold text-white">
-            BMS
-          </div>
-          <h1 className="text-2xl font-semibold">{t("title")}</h1>
-          <p className="mt-1 text-sm text-slate-500">{t("subtitle")}</p>
+    <main className="relative grid min-h-dvh lg:grid-cols-[minmax(0,1fr)_minmax(0,32rem)]">
+      {/* Black board with the wordmark: a band on phones, a full column on desktop */}
+      <section className="relative flex flex-col justify-between overflow-hidden bg-slate-900 px-5 pb-8 pt-6 text-white sm:px-10 lg:px-14 lg:py-12">
+        <div className="absolute inset-x-0 top-0 h-2 bg-signal" aria-hidden />
+        <div className="display flex h-10 w-fit items-center bg-signal px-3 text-xl text-white">BMS</div>
+        <div className="absolute right-5 top-7 sm:right-10 lg:right-6 lg:top-6">
+          <LanguageToggle onDark />
         </div>
-        <LoginForm />
-        <p className="mt-6 text-center text-xs text-slate-500">{t("forgot")}</p>
-      </div>
+        <div className="mt-10 lg:mt-0">
+          <h1 className="display text-[2.75rem] sm:text-6xl lg:text-7xl">{t("title")}</h1>
+          <p className="mt-3 max-w-md text-base text-white/70 sm:text-lg">{t("subtitle")}</p>
+        </div>
+      </section>
+
+      <section className="flex flex-col px-5 py-8 sm:px-10 lg:justify-center lg:px-12">
+        <div className="w-full max-w-sm">
+          <LoginForm />
+          <p className="mt-6 text-sm text-slate-600">{t("forgot")}</p>
+        </div>
+      </section>
     </main>
   );
 }

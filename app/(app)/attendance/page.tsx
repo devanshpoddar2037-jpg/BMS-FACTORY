@@ -13,10 +13,11 @@ import { LeaveForm } from "./leave-form";
 import { cancelLeave } from "./actions";
 
 const cellTone = {
-  present: "bg-emerald-100 text-emerald-900",
-  late: "bg-amber-100 text-amber-900",
-  absent: "bg-red-100 text-red-900",
-  on_leave: "bg-violet-100 text-violet-900",
+  // Present is the normal day, so it stays plain ink; only late and absent get colour.
+  present: "bg-slate-900 text-white",
+  late: "bg-amber-400 text-slate-900",
+  absent: "bg-signal text-white",
+  on_leave: "bg-slate-300 text-slate-900",
 } as const;
 
 function shiftMonth(month: string, delta: number) {
@@ -70,13 +71,13 @@ export default async function AttendancePage({ searchParams }: PageProps<"/atten
       <div className="grid gap-4 lg:grid-cols-[minmax(0,1fr)_22rem]">
         <Card>
           <div className="flex items-center justify-between border-b border-slate-100 px-4 py-3">
-            <Link href={`/attendance?month=${shiftMonth(month, -1)}`} className="rounded-lg p-1.5 hover:bg-slate-100" aria-label={t("prevMonth")}>
+            <Link href={`/attendance?month=${shiftMonth(month, -1)}`} className="p-1.5 hover:bg-slate-100" aria-label={t("prevMonth")}>
               <ChevronLeft className="size-5" />
             </Link>
             <h2 className="font-semibold capitalize">{monthLabel}</h2>
             <Link
               href={`/attendance?month=${shiftMonth(month, 1)}`}
-              className={cn("rounded-lg p-1.5 hover:bg-slate-100", month >= today.slice(0, 7) && "pointer-events-none opacity-30")}
+              className={cn("p-1.5 hover:bg-slate-100", month >= today.slice(0, 7) && "pointer-events-none opacity-30")}
               aria-label={t("nextMonth")}
             >
               <ChevronRight className="size-5" />
@@ -84,9 +85,9 @@ export default async function AttendancePage({ searchParams }: PageProps<"/atten
           </div>
           <div className="grid grid-cols-4 gap-2 p-3 text-center sm:grid-cols-4">
             {(Object.keys(totals) as (keyof typeof totals)[]).map((k) => (
-              <div key={k} className={cn("rounded-lg px-2 py-2", cellTone[k])}>
-                <p className="figure text-xl font-semibold">{totals[k]}</p>
-                <p className="text-xs">{ta(k)}</p>
+              <div key={k} className={cn("px-2 py-2", cellTone[k])}>
+                <p className="figure text-2xl">{totals[k]}</p>
+                <p className="text-xs font-medium">{ta(k)}</p>
               </div>
             ))}
           </div>
@@ -106,9 +107,9 @@ export default async function AttendancePage({ searchParams }: PageProps<"/atten
                   key={d}
                   title={r ? ta(r.status) : undefined}
                   className={cn(
-                    "flex aspect-square flex-col items-center justify-center rounded-lg",
+                    "flex aspect-square flex-col items-center justify-center",
                     r ? cellTone[r.status] : d > today ? "text-slate-300" : "bg-slate-50 text-slate-500",
-                    d === today && "ring-2 ring-brand-600",
+                    d === today && "ring-2 ring-slate-900 ring-offset-2",
                   )}
                 >
                   <span className="font-semibold">{Number(d.slice(8))}</span>

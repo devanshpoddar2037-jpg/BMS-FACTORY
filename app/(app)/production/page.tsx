@@ -94,7 +94,7 @@ export default async function ProductionPage({ searchParams }: PageProps<"/produ
             <div className="grid grid-cols-2 gap-2 p-3 sm:grid-cols-3">
               {totals.length === 0 && <p className="col-span-full py-2 text-center text-sm text-slate-500">{t("noEntries")}</p>}
               {totals.map((x) => (
-                <div key={x.productId} className="rounded-lg bg-slate-50 px-3 py-2">
+                <div key={x.productId} className="bg-slate-50 px-3 py-2">
                   <p className="truncate text-xs text-slate-500">{x.product}</p>
                   <p className="figure text-lg font-semibold">
                     {nf.format(x.total ?? 0)} <span className="text-xs font-normal text-slate-500">{x.unit}</span>

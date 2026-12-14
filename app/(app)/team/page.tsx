@@ -58,7 +58,7 @@ export default async function TeamPage({ searchParams }: PageProps<"/team">) {
           <a
             key={p.id}
             href={`/team?person=${p.id}`}
-            className="min-w-36 rounded-xl bg-white px-3 py-2 shadow-sm ring-1 ring-slate-200 hover:ring-brand-300"
+            className="min-w-36 bg-white px-3 py-2 ring-1 ring-slate-200 hover:ring-slate-900"
           >
             <p className="truncate text-sm font-medium">{p.name}</p>
             <p className="mt-0.5 flex gap-1.5 text-xs text-slate-500">
@@ -78,7 +78,7 @@ export default async function TeamPage({ searchParams }: PageProps<"/team">) {
           {COLUMNS.map((col) => {
             const items = list.filter((x) => x.status === col);
             return (
-              <section key={col} className="rounded-xl bg-slate-100/70 p-2.5">
+              <section key={col} className="bg-slate-100 p-2.5">
                 <h2 className="mb-2 flex items-center justify-between px-1 text-sm font-semibold text-slate-700">
                   {ts(col)}
                   <span className="text-xs font-normal text-slate-500">{items.length}</span>

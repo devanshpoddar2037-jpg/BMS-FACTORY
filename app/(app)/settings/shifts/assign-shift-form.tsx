@@ -48,7 +48,7 @@ export function AssignShiftForm({
       {!fixedUser && (
         <fieldset>
           <legend className="mb-1.5 text-sm font-medium text-slate-700">{t("people")}</legend>
-          <div className="grid max-h-56 gap-1.5 overflow-y-auto rounded-lg p-2 ring-1 ring-slate-200 sm:grid-cols-2">
+          <div className="grid max-h-56 gap-1.5 overflow-y-auto p-2 ring-1 ring-slate-200 sm:grid-cols-2">
             {people.map((p) => (
               <label key={p.id} className="flex items-center gap-2 text-sm">
                 <input type="checkbox" name="userId" value={p.id} className="size-4 rounded border-slate-300" />

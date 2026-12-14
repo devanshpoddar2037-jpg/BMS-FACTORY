@@ -10,7 +10,7 @@ export function PathTabs({ tabs, namespace }: { tabs: { href: string; key: strin
   const pathname = usePathname();
   const t = useTranslations(namespace);
   return (
-    <div className="mb-4 flex gap-1 overflow-x-auto rounded-lg bg-slate-200/60 p-1">
+    <div className="mb-5 flex gap-5 overflow-x-auto border-b border-slate-200">
       {tabs.map((tab) => {
         const active = pathname === tab.href || pathname.startsWith(tab.href + "/");
         return (
@@ -18,8 +18,8 @@ export function PathTabs({ tabs, namespace }: { tabs: { href: string; key: strin
             key={tab.href}
             href={tab.href}
             className={cn(
-              "whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium",
-              active ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900",
+              "-mb-px whitespace-nowrap border-b-[3px] py-2.5 text-[15px] font-semibold",
+              active ? "border-signal text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900",
             )}
           >
             {t(tab.key)}

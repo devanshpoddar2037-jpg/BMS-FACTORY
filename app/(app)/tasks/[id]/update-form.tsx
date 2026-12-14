@@ -13,8 +13,8 @@ const STATUSES: TaskStatus[] = ["todo", "in_progress", "blocked", "done"];
 const activeTone: Record<TaskStatus, string> = {
   todo: "bg-slate-700 text-white",
   in_progress: "bg-brand-700 text-white",
-  blocked: "bg-red-600 text-white",
-  done: "bg-emerald-600 text-white",
+  blocked: "bg-signal text-white",
+  done: "bg-emerald-700 text-white",
 };
 
 export function UpdateForm({ taskId, status }: { taskId: number; status: TaskStatus }) {
@@ -59,7 +59,7 @@ function Fields({
               onClick={() => setNext(s)}
               aria-pressed={next === s}
               className={cn(
-                "h-12 rounded-lg text-sm font-medium ring-1 ring-inset transition",
+                "h-12 text-sm font-medium ring-1 ring-inset transition",
                 next === s ? cn(activeTone[s], "ring-transparent") : "bg-white text-slate-700 ring-slate-300 hover:bg-slate-50",
               )}
             >

@@ -2,10 +2,11 @@ import { getLocale } from "next-intl/server";
 import { setLanguage } from "@/app/actions";
 import { cn } from "@/lib/cn";
 
-export async function LanguageToggle() {
+/** `onDark` frames it in white for use on a black band. */
+export async function LanguageToggle({ onDark = false }: { onDark?: boolean }) {
   const locale = await getLocale();
   return (
-    <form action={setLanguage} className="flex rounded-lg bg-slate-200/70 p-0.5 text-xs font-medium">
+    <form action={setLanguage} className={cn("flex bg-white text-xs font-semibold ring-2", onDark ? "ring-white" : "ring-inset ring-slate-900")}>
       {(
         [
           ["en", "EN"],
@@ -18,8 +19,8 @@ export async function LanguageToggle() {
           value={code}
           aria-pressed={locale === code}
           className={cn(
-            "rounded-md px-2.5 py-1",
-            locale === code ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900",
+            "h-8 min-w-10 px-2.5",
+            locale === code ? "bg-slate-900 text-white" : "text-slate-900 hover:bg-slate-100",
           )}
         >
           {label}

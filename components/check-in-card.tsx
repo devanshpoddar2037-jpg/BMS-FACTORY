@@ -5,7 +5,7 @@ import { useTranslations } from "next-intl";
 import { LogIn, LogOut, MapPin } from "lucide-react";
 import { checkIn, checkOut } from "@/app/(app)/attendance/actions";
 import type { ActionState } from "@/lib/action-state";
-import { Badge, Button, Card } from "./ui";
+import { Badge } from "./ui";
 import { FormMessage } from "./form-bits";
 
 type Pos = { lat: number; lng: number; accuracy: number | null } | null;
@@ -55,50 +55,62 @@ export function CheckInCard({
   const busyLabel = phase === "locating" ? t("locating") : t("saving");
 
   return (
-    <Card className="p-4">
-      <div className="mb-3 flex items-start justify-between gap-2">
-        <div>
-          <p className="text-sm font-semibold text-slate-900">{t("title")}</p>
-          <p className="text-xs text-slate-500">{shiftLabel ?? t("noShift")}</p>
+    <section className="bg-slate-900 p-5 text-white">
+      <div className="mb-5 flex items-start justify-between gap-2">
+        <div className="min-w-0">
+          <h2 className="display text-xl">{t("title")}</h2>
+          <p className="figure mt-1 text-sm font-medium text-white/60">{shiftLabel ?? t("noShift")}</p>
         </div>
         {status && <Badge tone={status === "late" ? "amber" : status === "absent" ? "red" : status === "on_leave" ? "purple" : "green"}>{ta(status)}</Badge>}
       </div>
 
       {(checkInTime || checkOutTime) && (
-        <dl className="mb-3 grid grid-cols-2 gap-2 text-sm">
-          <div className="rounded-lg bg-slate-50 px-3 py-2">
-            <dt className="text-xs text-slate-500">{t("in")}</dt>
-            <dd className="figure text-xl font-medium">{checkInTime ?? "—"}</dd>
+        <dl className="mb-5 grid grid-cols-2 border-y border-white/20">
+          <div className="py-3 pr-3">
+            <dt className="text-sm text-white/60">{t("in")}</dt>
+            <dd className="figure text-4xl">{checkInTime ?? "—"}</dd>
           </div>
-          <div className="rounded-lg bg-slate-50 px-3 py-2">
-            <dt className="text-xs text-slate-500">{t("out")}</dt>
-            <dd className="figure text-xl font-medium">{checkOutTime ?? "—"}</dd>
+          <div className="border-l border-white/20 py-3 pl-4">
+            <dt className="text-sm text-white/60">{t("out")}</dt>
+            <dd className="figure text-4xl">{checkOutTime ?? "—"}</dd>
           </div>
         </dl>
       )}
 
       {state === "out" && (
-        <Button size="lg" variant="primary" className="w-full text-lg" disabled={pending} onClick={() => run("in")}>
-          <LogIn className="size-6" />
+        <button
+          type="button"
+          className="flex h-20 w-full items-center justify-between bg-signal px-5 text-2xl font-bold [font-stretch:112%] hover:bg-signal-dark disabled:opacity-60"
+          disabled={pending}
+          onClick={() => run("in")}
+        >
           {pending ? busyLabel : t("checkIn")}
-        </Button>
+          <LogIn className="size-7" aria-hidden />
+        </button>
       )}
       {state === "in" && (
-        <Button size="lg" variant="secondary" className="w-full text-lg" disabled={pending} onClick={() => run("out")}>
-          <LogOut className="size-6" />
+        <button
+          type="button"
+          className="flex h-20 w-full items-center justify-between bg-white px-5 text-2xl font-bold text-slate-900 [font-stretch:112%] hover:bg-slate-100 disabled:opacity-60"
+          disabled={pending}
+          onClick={() => run("out")}
+        >
           {pending ? busyLabel : t("checkOut")}
-        </Button>
+          <LogOut className="size-7" aria-hidden />
+        </button>
       )}
-      {state === "done" && <p className="rounded-lg bg-slate-50 px-3 py-3 text-center text-sm text-slate-700">{t("doneForToday")}</p>}
+      {state === "done" && <p className="border border-white/25 px-4 py-4 text-[15px] font-medium">{t("doneForToday")}</p>}
 
       {state !== "done" && (
-        <p className="mt-2 flex items-center justify-center gap-1 text-xs text-slate-500">
-          <MapPin className="size-3.5" /> {t("locationNote")}
+        <p className="mt-3 flex items-center gap-1.5 text-sm text-white/60">
+          <MapPin className="size-4" aria-hidden /> {t("locationNote")}
         </p>
       )}
-      <div className="mt-3">
-        <FormMessage state={result} />
-      </div>
-    </Card>
+      {result && (
+        <div className="mt-4">
+          <FormMessage state={result} />
+        </div>
+      )}
+    </section>
   );
 }

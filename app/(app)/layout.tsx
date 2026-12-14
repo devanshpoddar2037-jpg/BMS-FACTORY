@@ -19,46 +19,44 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   after(() => backgroundSweep());
 
   return (
-    <div className="min-h-dvh lg:pl-60">
-      {/* Desktop sidebar */}
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-60 flex-col border-r border-slate-200 bg-white lg:flex">
-        <Link href="/" className="flex items-center gap-2 px-5 py-4">
-          <span className="flex size-9 items-center justify-center rounded-lg bg-brand-700 text-xs font-semibold text-white">BMS</span>
-          <span className="font-semibold leading-tight">
-            BMS Factory
-            <span className="block text-xs font-normal text-slate-500">{t(`roles.${me.role}`)}</span>
-          </span>
+    <div className="min-h-dvh lg:pl-64">
+      {/* Desktop sidebar: a black column, the red bar marks where you are */}
+      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col bg-slate-900 text-white lg:flex">
+        <Link href="/" className="block border-b border-white/15 px-5 pb-5 pt-6">
+          <Mark />
+          <span className="mt-4 block text-sm text-white/60">{t(`roles.${me.role}`)}</span>
         </Link>
-        <div className="flex-1 overflow-y-auto px-3">
+        <div className="flex-1 overflow-y-auto py-3">
           <SideNav items={navItemsFor(me.role)} />
         </div>
-        <form action={logoutAction} className="border-t border-slate-100 p-3">
-          <button className="flex w-full items-center gap-3 rounded-lg px-3 py-2 text-sm font-medium text-slate-600 hover:bg-slate-100">
-            <LogOut className="size-5" aria-hidden />
-            {t("nav.logout")}
-          </button>
-        </form>
+        <div className="border-t border-white/15 px-5 py-4">
+          <p className="truncate text-sm font-semibold">{me.name}</p>
+          <p className="figure text-xs font-medium text-white/50">{me.employeeId}</p>
+          <form action={logoutAction} className="mt-3">
+            <button className="flex items-center gap-2 text-sm font-medium text-white/70 hover:text-white">
+              <LogOut className="size-4" aria-hidden />
+              {t("nav.logout")}
+            </button>
+          </form>
+        </div>
       </aside>
 
       {/* Top bar */}
-      <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-3 border-b border-slate-200 bg-white/90 px-4 backdrop-blur">
-        <Link href="/" className="flex items-center gap-2 lg:hidden">
-          <span className="flex size-8 items-center justify-center rounded-lg bg-brand-700 text-xs font-semibold text-white">BMS</span>
-          <span className="font-semibold">BMS Factory</span>
+      <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-3 border-b-[3px] border-slate-900 bg-white px-4 lg:px-8">
+        <Link href="/" className="lg:hidden" aria-label="BMS Factory">
+          <Mark dark />
         </Link>
-        <p className="hidden truncate text-sm text-slate-600 lg:block">
-          {t("common.hello", { name: me.name })} · <span className="text-slate-400">{me.employeeId}</span>
-        </p>
-        <div className="flex items-center gap-2">
+        <p className="hidden truncate text-sm text-slate-600 lg:block">{t("common.hello", { name: me.name })}</p>
+        <div className="flex items-center gap-1">
           <LanguageToggle />
           <Link
             href="/notifications"
-            className="relative rounded-full p-2 text-slate-600 hover:bg-slate-100"
+            className="relative flex size-11 items-center justify-center text-slate-900 hover:bg-slate-100"
             aria-label={t("nav.notifications")}
           >
             <Bell className="size-5" />
             {unread > 0 && (
-              <span className="absolute -right-0.5 -top-0.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-red-600 px-1 text-xs font-semibold leading-none text-white figure">
+              <span className="figure absolute right-1 top-1 flex h-5 min-w-5 items-center justify-center bg-signal px-1 text-[11px] leading-none text-white">
                 {unread > 99 ? "99+" : unread}
               </span>
             )}
@@ -66,9 +64,19 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
         </div>
       </header>
 
-      <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-4 lg:pb-10 lg:pt-6">{children}</main>
+      <main className="mx-auto w-full max-w-6xl px-4 pb-28 pt-6 lg:px-8 lg:pb-12 lg:pt-10">{children}</main>
 
       <BottomNav items={bottomNavItems} />
     </div>
+  );
+}
+
+/** Wordmark: a red block with BMS set wide, then the product name. */
+function Mark({ dark = false }: { dark?: boolean }) {
+  return (
+    <span className="flex items-center gap-2.5">
+      <span className="display flex h-8 items-center bg-signal px-2 text-[15px] leading-none text-white">BMS</span>
+      <span className={`display text-lg ${dark ? "text-slate-900" : "text-white"}`}>Factory</span>
+    </span>
   );
 }

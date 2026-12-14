@@ -6,22 +6,22 @@ type Variant = "primary" | "secondary" | "danger" | "ghost" | "success";
 type Size = "sm" | "md" | "lg";
 
 const variants: Record<Variant, string> = {
-  primary: "bg-brand-700 text-white hover:bg-brand-800 focus-visible:outline-brand-700",
-  secondary: "bg-white text-slate-800 ring-1 ring-inset ring-slate-300 hover:bg-slate-50",
-  danger: "bg-red-600 text-white hover:bg-red-700 focus-visible:outline-red-600",
-  ghost: "text-slate-700 hover:bg-slate-100",
-  success: "bg-emerald-600 text-white hover:bg-emerald-700 focus-visible:outline-emerald-600",
+  primary: "bg-slate-900 text-white hover:bg-black",
+  secondary: "bg-white text-slate-900 ring-2 ring-inset ring-slate-900 hover:bg-slate-900 hover:text-white",
+  danger: "bg-signal text-white hover:bg-signal-dark",
+  ghost: "text-slate-800 underline-offset-4 hover:underline",
+  success: "bg-emerald-700 text-white hover:bg-emerald-800",
 };
 const sizes: Record<Size, string> = {
-  sm: "h-9 px-3 text-sm",
-  md: "h-11 px-4 text-sm",
-  lg: "h-14 px-6 text-base",
+  sm: "h-10 px-3.5 text-sm",
+  md: "h-12 px-5 text-[15px]",
+  lg: "h-16 px-6 text-lg",
 };
 
 export function buttonClass(variant: Variant = "primary", size: Size = "md", extra?: string) {
   return cn(
-    "inline-flex items-center justify-center gap-2 rounded-lg font-medium transition-colors",
-    "focus-visible:outline-2 focus-visible:outline-offset-2 disabled:cursor-not-allowed disabled:opacity-50",
+    "inline-flex items-center justify-center gap-2 font-semibold transition-colors",
+    "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-slate-900 disabled:cursor-not-allowed disabled:opacity-40",
     variants[variant],
     sizes[size],
     extra,
@@ -47,14 +47,14 @@ export function LinkButton({
 }
 
 const fieldBase =
-  "block w-full rounded-lg border-0 bg-white px-3 text-slate-900 ring-1 ring-inset ring-slate-300 placeholder:text-slate-400 focus:ring-2 focus:ring-inset focus:ring-brand-600 disabled:bg-slate-100";
+  "block w-full rounded-none border-0 bg-white px-3 text-slate-900 ring-1 ring-inset ring-slate-400 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-900 disabled:bg-slate-100 disabled:text-slate-500";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
-  return <input className={cn(fieldBase, "h-11", className)} {...props} />;
+  return <input className={cn(fieldBase, "h-12", className)} {...props} />;
 }
 
 export function Select({ className, ...props }: ComponentProps<"select">) {
-  return <select className={cn(fieldBase, "h-11 pr-8", className)} {...props} />;
+  return <select className={cn(fieldBase, "h-12 pr-8", className)} {...props} />;
 }
 
 export function Textarea({ className, ...props }: ComponentProps<"textarea">) {
@@ -78,12 +78,12 @@ export function Field({
 }) {
   return (
     <div className={cn("space-y-1.5", className)}>
-      <label htmlFor={htmlFor} className="block text-sm font-medium text-slate-700">
+      <label htmlFor={htmlFor} className="block text-sm font-semibold text-slate-900">
         {label}
       </label>
       {children}
       {hint && !error && <p className="text-xs text-slate-500">{hint}</p>}
-      {error && <p className="text-xs text-red-600">{error}</p>}
+      {error && <p className="text-xs font-medium text-red-700">{error}</p>}
     </div>
   );
 }
@@ -91,22 +91,22 @@ export function Field({
 export function Checkbox({ label, ...props }: ComponentProps<"input"> & { label: ReactNode }) {
   return (
     <label className="flex items-center gap-2 text-sm text-slate-700">
-      <input type="checkbox" className="size-4 rounded border-slate-300 text-brand-700 focus:ring-brand-600" {...props} />
+      <input type="checkbox" className="size-5 rounded-none accent-slate-900" {...props} />
       {label}
     </label>
   );
 }
 
 export function Card({ className, ...props }: ComponentProps<"div">) {
-  return <div className={cn("rounded-xl bg-white shadow-sm ring-1 ring-slate-200", className)} {...props} />;
+  return <div className={cn("border border-slate-300 border-t-[3px] border-t-slate-900 bg-white", className)} {...props} />;
 }
 
 export function CardHeader({ title, action, sub }: { title: ReactNode; action?: ReactNode; sub?: ReactNode }) {
   return (
-    <div className="flex items-start justify-between gap-3 border-b border-slate-100 px-4 py-3">
-      <div>
-        <h2 className="font-semibold text-slate-900">{title}</h2>
-        {sub && <p className="text-xs text-slate-500">{sub}</p>}
+    <div className="flex items-start justify-between gap-3 border-b border-slate-200 px-4 py-3">
+      <div className="min-w-0">
+        <h2 className="display text-lg text-slate-900">{title}</h2>
+        {sub && <p className="mt-0.5 text-sm text-slate-500">{sub}</p>}
       </div>
       {action}
     </div>
@@ -115,11 +115,11 @@ export function CardHeader({ title, action, sub }: { title: ReactNode; action?: 
 
 const badgeTones = {
   slate: "bg-slate-100 text-slate-700",
-  blue: "bg-brand-50 text-brand-800",
-  green: "bg-emerald-50 text-emerald-800",
-  amber: "bg-amber-50 text-amber-800",
-  red: "bg-red-50 text-red-800",
-  purple: "bg-violet-50 text-violet-800",
+  blue: "bg-white text-slate-900 ring-1 ring-inset ring-slate-900",
+  green: "bg-emerald-700 text-white",
+  amber: "bg-amber-400 text-slate-900",
+  red: "bg-signal text-white",
+  purple: "bg-slate-300 text-slate-900",
 } as const;
 export type Tone = keyof typeof badgeTones;
 
@@ -127,7 +127,7 @@ export function Badge({ tone = "slate", children, className }: { tone?: Tone; ch
   return (
     <span
       className={cn(
-        "inline-flex items-center whitespace-nowrap rounded-md px-2 py-0.5 text-xs font-medium",
+        "inline-flex items-center whitespace-nowrap px-1.5 py-0.5 text-xs font-semibold",
         badgeTones[tone],
         className,
       )}
@@ -139,10 +139,10 @@ export function Badge({ tone = "slate", children, className }: { tone?: Tone; ch
 
 export function PageHeader({ title, sub, action }: { title: ReactNode; sub?: ReactNode; action?: ReactNode }) {
   return (
-    <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
-      <div>
-        <h1 className="text-xl font-semibold text-slate-900 sm:text-2xl">{title}</h1>
-        {sub && <p className="mt-0.5 text-sm text-slate-500">{sub}</p>}
+    <div className="mb-6 flex flex-wrap items-end justify-between gap-3">
+      <div className="min-w-0">
+        <h1 className="display text-[2rem] text-slate-900 sm:text-[2.75rem]">{title}</h1>
+        {sub && <p className="mt-1.5 text-[15px] text-slate-600">{sub}</p>}
       </div>
       {action && <div className="flex flex-wrap gap-2">{action}</div>}
     </div>
@@ -150,18 +150,18 @@ export function PageHeader({ title, sub, action }: { title: ReactNode; sub?: Rea
 }
 
 export function EmptyState({ children }: { children: ReactNode }) {
-  return <p className="px-4 py-10 text-center text-sm text-slate-500">{children}</p>;
+  return <p className="px-4 py-10 text-[15px] text-slate-500">{children}</p>;
 }
 
 export function Alert({ tone = "red", children }: { tone?: "red" | "green" | "amber" | "blue"; children: ReactNode }) {
   const tones = {
-    red: "bg-red-50 text-red-800",
-    green: "bg-emerald-50 text-emerald-800",
-    amber: "bg-amber-50 text-amber-900 ring-amber-200",
-    blue: "bg-brand-50 text-brand-900 ring-brand-200",
+    red: "border-signal bg-red-50 text-red-900",
+    green: "border-emerald-700 bg-emerald-50 text-emerald-950",
+    amber: "border-amber-500 bg-amber-50 text-amber-950",
+    blue: "border-slate-900 bg-slate-50 text-slate-900",
   };
   return (
-    <div role="status" className={cn("rounded-lg px-3 py-2 text-sm ring-1 ring-inset", tones[tone])}>
+    <div role="status" className={cn("border-l-4 px-3 py-2.5 text-sm font-medium", tones[tone])}>
       {children}
     </div>
   );
@@ -170,14 +170,14 @@ export function Alert({ tone = "red", children }: { tone?: "red" | "green" | "am
 /** Simple tabs implemented as links (server-rendered, keeps the URL shareable). */
 export function TabLinks({ tabs }: { tabs: { href: string; label: ReactNode; active: boolean }[] }) {
   return (
-    <div className="mb-4 flex gap-1 overflow-x-auto rounded-lg bg-slate-200/60 p-1">
+    <div className="mb-5 flex gap-5 overflow-x-auto border-b border-slate-200">
       {tabs.map((t) => (
         <Link
           key={t.href}
           href={t.href}
           className={cn(
-            "whitespace-nowrap rounded-md px-3 py-1.5 text-sm font-medium",
-            t.active ? "bg-white text-slate-900 shadow-sm" : "text-slate-600 hover:text-slate-900",
+            "-mb-px whitespace-nowrap border-b-[3px] py-2.5 text-[15px] font-semibold",
+            t.active ? "border-signal text-slate-900" : "border-transparent text-slate-500 hover:text-slate-900",
           )}
         >
           {t.label}

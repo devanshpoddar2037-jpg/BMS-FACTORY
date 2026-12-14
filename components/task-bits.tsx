@@ -25,7 +25,7 @@ export function DueLabel({ dueAt, status, now }: { dueAt: Date | null; status: T
   if (!dueAt) return null;
   const overdue = status !== "done" && dueAt < now;
   return (
-    <span className={cn("text-xs", overdue ? "font-semibold text-red-700" : "text-slate-500")}>
+    <span className={cn("text-sm", overdue ? "font-semibold text-signal" : "text-slate-500")}>
       {overdue ? t("overdueSince", { when: formatDateTime(dueAt, locale) }) : t("due", { when: formatDateTime(dueAt, locale) })}
     </span>
   );
@@ -47,12 +47,12 @@ export function TaskCard({ task, now, showAssignee = false }: { task: TaskCardDa
     <Link
       href={`/tasks/${task.id}`}
       className={cn(
-        "block rounded-xl bg-white p-4 shadow-sm ring-1 transition-shadow hover:ring-brand-300",
-        overdue ? "ring-red-300" : "ring-slate-200",
+        "block border-l-4 bg-white p-4 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50",
+        overdue ? "border-signal" : "border-slate-900",
       )}
     >
       <div className="flex items-start justify-between gap-2">
-        <p className="font-medium leading-snug text-slate-900">
+        <p className="text-[15px] font-semibold leading-snug text-slate-900">
           {task.templateId && <Repeat className="mr-1 inline size-3.5 text-slate-400" aria-hidden />}
           {task.title}
         </p>
@@ -60,7 +60,7 @@ export function TaskCard({ task, now, showAssignee = false }: { task: TaskCardDa
       </div>
       <div className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
         <StatusBadge status={task.status} />
-        {showAssignee && task.assigneeName && <span className="text-xs text-slate-600">{task.assigneeName}</span>}
+        {showAssignee && task.assigneeName && <span className="text-sm text-slate-700">{task.assigneeName}</span>}
         <DueLabel dueAt={task.dueAt} status={task.status} now={now} />
       </div>
     </Link>

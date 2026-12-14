@@ -1,23 +1,65 @@
 @import "tailwindcss";
 
+/*
+ * Design: a factory timetable. White paper, black ink, one signal red for what needs attention.
+ * Square corners, thick rules instead of shadows, big wide numerals for the figures people check.
+ *
+ * `slate` is remapped to a neutral grey so every existing class loses its blue tint, and `brand`
+ * is remapped to ink, so links and active states read black. Red (`signal`) is kept for the
+ * check-in action, the active marker and things that are late or overdue.
+ */
 @theme {
-  --color-brand-50: #eff5ff;
-  --color-brand-100: #dbe7fe;
-  --color-brand-200: #bfd4fe;
-  --color-brand-500: #3b6ff6;
-  --color-brand-600: #2553eb;
-  --color-brand-700: #1d40d8;
-  --color-brand-800: #1e36af;
-  --color-brand-900: #1e338a;
-  --font-sans: var(--font-inter), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains), ui-monospace, SFMono-Regular, monospace;
+  --color-slate-50: #f5f5f5;
+  --color-slate-100: #ebebeb;
+  --color-slate-200: #dcdcdc;
+  --color-slate-300: #c2c2c2;
+  --color-slate-400: #999999;
+  --color-slate-500: #6b6b6b;
+  --color-slate-600: #525252;
+  --color-slate-700: #3a3a3a;
+  --color-slate-800: #242424;
+  --color-slate-900: #111111;
+
+  --color-brand-50: #f0f0f0;
+  --color-brand-100: #e3e3e3;
+  --color-brand-200: #c9c9c9;
+  --color-brand-300: #9e9e9e;
+  --color-brand-500: #4a4a4a;
+  --color-brand-600: #222222;
+  --color-brand-700: #111111;
+  --color-brand-800: #000000;
+  --color-brand-900: #000000;
+
+  --color-signal: #e4002b;
+  --color-signal-dark: #b5001f;
+  --color-signal-50: #fdecef;
+
+  --color-red-50: #fdecef;
+  --color-red-100: #f9d3da;
+  --color-red-600: #e4002b;
+  --color-red-700: #c00024;
+  --color-red-800: #9c001d;
+  --color-red-900: #7a0017;
+
+  --font-sans: var(--font-archivo), var(--font-devanagari), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-archivo), ui-monospace, monospace;
 }
 
-/* Quantities, times and counts: mono, tabular, like a drum label. Figures only. */
+/* Quantities, times and counts: wide, heavy, tabular, like the numbers on a station board. */
 @utility figure {
-  font-family: var(--font-mono);
+  font-family: var(--font-archivo), var(--font-devanagari), sans-serif;
   font-variant-numeric: tabular-nums;
-  letter-spacing: 0;
+  font-stretch: 112%;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+}
+
+/* Page and section titles. */
+@utility display {
+  font-stretch: 112%;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.05;
 }
 
 :root {
@@ -25,8 +67,13 @@
 }
 
 body {
-  @apply bg-slate-50 text-slate-900 antialiased;
+  @apply bg-white text-slate-900 antialiased;
   -webkit-tap-highlight-color: transparent;
+}
+
+:focus-visible {
+  outline: 2px solid var(--color-slate-900);
+  outline-offset: 2px;
 }
 
 /* Bigger, easier tap targets on phones */

@@ -55,7 +55,7 @@ export function PhotoPicker({ files, onChange, max = 4 }: { files: File[]; onCha
         {previews.map((src, i) => (
           <div key={src} className="relative">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={src} alt="" className="size-20 rounded-lg object-cover ring-1 ring-slate-200" />
+            <img src={src} alt="" className="size-20 object-cover ring-1 ring-slate-200" />
             <button
               type="button"
               onClick={() => remove(i)}
@@ -71,7 +71,7 @@ export function PhotoPicker({ files, onChange, max = 4 }: { files: File[]; onCha
             type="button"
             onClick={() => inputRef.current?.click()}
             disabled={busy}
-            className="flex size-20 flex-col items-center justify-center gap-1 rounded-lg border-2 border-dashed border-slate-300 text-xs text-slate-500 hover:border-brand-500 hover:text-brand-700"
+            className="flex size-20 flex-col items-center justify-center gap-1 border-2 border-dashed border-slate-300 text-xs text-slate-500 hover:border-brand-500 hover:text-brand-700"
           >
             <Camera className="size-5" />
             {busy ? "…" : t("addPhoto")}

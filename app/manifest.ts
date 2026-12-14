@@ -8,8 +8,8 @@ export default function manifest(): MetadataRoute.Manifest {
     description: "BMS Hydrocarbons factory management",
     start_url: "/",
     display: "standalone",
-    background_color: "#f8fafc",
-    theme_color: "#1d40d8",
+    background_color: "#ffffff",
+    theme_color: "#111111",
     icons: [{ src: "/icon.svg", sizes: "any", type: "image/svg+xml", purpose: "any" }],
   };
 }

@@ -2,7 +2,7 @@
 
 import { useActionState } from "react";
 import { useTranslations } from "next-intl";
-import { Card, Field, Input } from "@/components/ui";
+import { Field, Input } from "@/components/ui";
 import { FormMessage, SubmitButton } from "@/components/form-bits";
 import { loginAction } from "./actions";
 
@@ -10,7 +10,6 @@ export function LoginForm() {
   const t = useTranslations("login");
   const [state, action] = useActionState(loginAction, undefined);
   return (
-    <Card className="p-5">
       <form action={action} className="space-y-4">
         <Field label={t("employeeId")} htmlFor="employeeId">
           <Input
@@ -33,7 +32,7 @@ export function LoginForm() {
             maxLength={6}
             autoComplete="current-password"
             required
-            className="tracking-[0.5em]"
+            className="figure tracking-[0.5em]"
           />
         </Field>
         <FormMessage state={state} />
@@ -41,6 +40,5 @@ export function LoginForm() {
           {t("submit")}
         </SubmitButton>
       </form>
-    </Card>
   );
 }

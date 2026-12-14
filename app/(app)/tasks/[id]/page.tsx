@@ -105,13 +105,13 @@ export default async function TaskPage({ params, searchParams }: PageProps<"/tas
                 ) : (
                   <p className="text-slate-700">{t("historyNote", { name: u.userName })}</p>
                 )}
-                {u.note && <p className="mt-1 whitespace-pre-wrap rounded-lg bg-slate-50 px-3 py-2 text-slate-800">{u.note}</p>}
+                {u.note && <p className="mt-1 whitespace-pre-wrap bg-slate-50 px-3 py-2 text-slate-800">{u.note}</p>}
                 {(photosByUpdate.get(u.id) ?? []).length > 0 && (
                   <div className="mt-2 flex flex-wrap gap-2">
                     {photosByUpdate.get(u.id)!.map((pid) => (
                       <a key={pid} href={`/api/photos/${pid}`} target="_blank" rel="noreferrer">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={`/api/photos/${pid}`} alt={t("photoAlt")} className="size-24 rounded-lg object-cover ring-1 ring-slate-200" loading="lazy" />
+                        <img src={`/api/photos/${pid}`} alt={t("photoAlt")} className="size-24 object-cover ring-1 ring-slate-200" loading="lazy" />
                       </a>
                     ))}
                   </div>
