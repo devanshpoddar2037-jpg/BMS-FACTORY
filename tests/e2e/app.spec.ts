@@ -47,7 +47,7 @@ test("worker inside the factory checks in and out", async ({ page, context }) =>
   await expect(page.getByText(/Checked in/).first()).toBeVisible();
   await expect(page.getByRole("button", { name: "Check out" })).toBeVisible();
   await page.getByRole("button", { name: "Check out" }).click();
-  await expect(page.getByText("You're checked out for today. See you tomorrow!")).toBeVisible();
+  await expect(page.getByText("You're checked out for today. See you tomorrow.")).toBeVisible();
 });
 
 test("supervisor assigns a task; worker completes it with a photo; supervisor is notified", async ({ browser }) => {

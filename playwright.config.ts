@@ -4,6 +4,7 @@ const PORT = 3100;
 const env = {
   PGLITE_DIR: ".data/e2e",
   ALLOW_PGLITE_IN_PRODUCTION: "1",
+  ALLOW_LOCAL_UPLOADS_IN_PRODUCTION: "1",
   SESSION_SECRET: "e2e-only-session-secret-0123456789abcdefghij",
   CRON_SECRET: "e2e-cron-secret",
 };
