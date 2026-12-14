@@ -29,7 +29,7 @@ const today = localDate();
 
 await db
   .insert(s.settings)
-  .values({ id: 1, factoryName: "BMS Hydrocarbons", geofenceRadiusM: 200, lateGraceMinutes: 10, weeklyOffDays: [0] })
+  .values({ id: 1, factoryName: "Poddar Hydrocarbons", geofenceRadiusM: 200, lateGraceMinutes: 10, weeklyOffDays: [0] })
   .onConflictDoNothing();
 
 const deps = await db

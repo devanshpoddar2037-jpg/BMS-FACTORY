@@ -44,7 +44,7 @@ function sheet(wb: ExcelJS.Workbook, name: string, columns: { header: string; ke
 export async function buildExport(me: CurrentUser, type: ExportType, from: string, to: string, t: T): Promise<Buffer> {
   const db = await getDb();
   const wb = new ExcelJS.Workbook();
-  wb.creator = "BMS Factory";
+  wb.creator = "Poddar Hydrocarbons";
   wb.created = new Date();
   const DT = "dd-mmm-yyyy hh:mm";
   const D = "dd-mmm-yyyy";

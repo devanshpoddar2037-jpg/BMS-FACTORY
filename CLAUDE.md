@@ -4,7 +4,7 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 
 @AGENTS.md
 
-Next.js **16** (App Router, Turbopack), React 19, TypeScript, Tailwind v4, Drizzle ORM + Postgres, next-intl. Internal factory app for BMS Hydrocarbons: staff, tasks, GPS attendance, production logs, dashboard and Excel exports, in English and Hindi. Mobile-first.
+Next.js **16** (App Router, Turbopack), React 19, TypeScript, Tailwind v4, Drizzle ORM + Postgres, next-intl. Internal factory app for Poddar Hydrocarbons: staff, tasks, GPS attendance, production logs, dashboard and Excel exports, in English and Hindi. Mobile-first.
 
 ## Commands
 

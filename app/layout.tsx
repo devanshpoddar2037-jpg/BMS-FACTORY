@@ -9,10 +9,10 @@ const archivo = Archivo({ variable: "--font-archivo", subsets: ["latin"], axes: 
 const devanagari = Noto_Sans_Devanagari({ variable: "--font-devanagari", subsets: ["devanagari"] });
 
 export const metadata: Metadata = {
-  title: { default: "BMS Factory", template: "%s · BMS Factory" },
-  description: "BMS Hydrocarbons internal factory management",
-  applicationName: "BMS Factory",
-  appleWebApp: { capable: true, title: "BMS Factory", statusBarStyle: "default" },
+  title: { default: "Poddar Hydrocarbons", template: "%s · Poddar Hydrocarbons" },
+  description: "Poddar Hydrocarbons internal factory management",
+  applicationName: "Poddar Hydrocarbons",
+  appleWebApp: { capable: true, title: "Poddar", statusBarStyle: "default" },
   robots: { index: false, follow: false },
 };
 

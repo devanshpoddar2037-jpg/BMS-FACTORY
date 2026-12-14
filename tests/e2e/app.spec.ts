@@ -113,7 +113,7 @@ test("admin exports attendance, tasks and production to Excel", async ({ page })
   ] as const) {
     const card = page.locator("div[data-card]", { has: page.getByRole("heading", { name: sheet, exact: true }) });
     const [download] = await Promise.all([page.waitForEvent("download"), card.getByRole("link", { name: "Download Excel" }).click()]);
-    expect(download.suggestedFilename()).toMatch(new RegExp(`^bms-${type}-.*\\.xlsx$`));
+    expect(download.suggestedFilename()).toMatch(new RegExp(`^poddar-${type}-.*\\.xlsx$`));
     const path = await download.path();
     const wb = new ExcelJS.Workbook();
     await wb.xlsx.load(fs.readFileSync(path!) as unknown as ArrayBuffer);

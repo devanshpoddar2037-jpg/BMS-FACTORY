@@ -26,7 +26,7 @@ export async function GET(req: Request, ctx: RouteContext<"/api/export/[type]">)
   return new Response(new Uint8Array(buf), {
     headers: {
       "Content-Type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-      "Content-Disposition": `attachment; filename="bms-${type}-${from}-to-${to}.xlsx"`,
+      "Content-Disposition": `attachment; filename="poddar-${type}-${from}-to-${to}.xlsx"`,
       "Cache-Control": "no-store",
     },
   });

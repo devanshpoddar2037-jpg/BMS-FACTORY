@@ -43,7 +43,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
 
       {/* Top bar */}
       <header className="sticky top-0 z-10 flex h-14 items-center justify-between gap-3 border-b-[3px] border-slate-900 bg-white px-4 lg:px-8">
-        <Link href="/" className="lg:hidden" aria-label="BMS Factory">
+        <Link href="/" className="lg:hidden" aria-label="Poddar Hydrocarbons">
           <Mark dark />
         </Link>
         <p className="hidden truncate text-sm text-slate-600 lg:block">{t("common.hello", { name: me.name })}</p>
@@ -71,12 +71,12 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   );
 }
 
-/** Wordmark: a red block with BMS set wide, then the product name. */
+/** Wordmark: "Poddar" in a red block, then "Hydrocarbons" (dropped on narrow phones to leave room for the header controls). */
 function Mark({ dark = false }: { dark?: boolean }) {
   return (
     <span className="flex items-center gap-2.5">
-      <span className="display flex h-8 items-center bg-signal px-2 text-[15px] leading-none text-white">BMS</span>
-      <span className={`display text-lg ${dark ? "text-slate-900" : "text-white"}`}>Factory</span>
+      <span className="display flex h-8 items-center bg-signal px-2 text-[15px] leading-none text-white">Poddar</span>
+      <span className={`display text-lg ${dark ? "hidden text-slate-900 min-[400px]:inline" : "text-white"}`}>Hydrocarbons</span>
     </span>
   );
 }

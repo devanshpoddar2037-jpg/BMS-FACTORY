@@ -15,7 +15,7 @@ export default async function LoginPage() {
       {/* Black board with the wordmark: a band on phones, a full column on desktop */}
       <section className="relative flex flex-col justify-between overflow-hidden bg-slate-900 px-5 pb-8 pt-6 text-white sm:px-10 lg:px-14 lg:py-12">
         <div className="absolute inset-x-0 top-0 h-2 bg-signal" aria-hidden />
-        <div className="display flex h-10 w-fit items-center bg-signal px-3 text-xl text-white">BMS</div>
+        <div className="display flex h-10 w-fit items-center bg-signal px-3 text-xl text-white">Poddar</div>
         <div className="absolute right-5 top-7 sm:right-10 lg:right-6 lg:top-6">
           <LanguageToggle onDark />
         </div>

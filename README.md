@@ -1,6 +1,6 @@
-# BMS Factory — staff, tasks, attendance & production
+# Poddar Hydrocarbons — staff, tasks, attendance & production
 
-Internal web app for BMS Hydrocarbons. Works on phones (installable to the home screen) and desktop, in English and Hindi.
+Internal web app for Poddar Hydrocarbons. Works on phones (installable to the home screen) and desktop, in English and Hindi.
 
 | Role | Can do |
 |---|---|
