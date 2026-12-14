@@ -164,7 +164,7 @@ export default async function DashboardPage({ searchParams }: PageProps<"/dashbo
                   <td className="px-3 py-2.5 text-right">{p.open}</td>
                   <td className={cn("px-3 py-2.5 text-right", p.overdue > 0 && "font-semibold text-signal")}>{p.overdue}</td>
                   <td className="px-3 py-2.5 text-right">{p.present + p.late}</td>
-                  <td className={cn("px-3 py-2.5 text-right", p.late > 0 && "font-semibold text-amber-600")}>{p.late}</td>
+                  <td className={cn("px-3 py-2.5 text-right", p.late > 0 && "font-semibold text-amber-700")}>{p.late}</td>
                   <td className={cn("px-3 py-2.5 text-right", p.absent > 0 && "font-semibold text-signal")}>{p.absent}</td>
                   <td className="px-3 py-2.5 text-right">{p.leave}</td>
                 </tr>

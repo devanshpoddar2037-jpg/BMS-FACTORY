@@ -45,7 +45,7 @@ export default async function ProductionPage({ searchParams }: PageProps<"/produ
           <Alert tone="green">{t("deletedMsg")}</Alert>
         </div>
       )}
-      <div className="grid gap-4 xl:grid-cols-[22rem_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-4 xl:grid-cols-[22rem_minmax(0,1fr)]">
         {canLogProduction(me) ? (
           <Card className="self-start">
             <CardHeader title={t("logTitle")} />

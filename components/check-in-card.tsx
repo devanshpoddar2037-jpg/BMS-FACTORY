@@ -55,7 +55,7 @@ export function CheckInCard({
   const busyLabel = phase === "locating" ? t("locating") : t("saving");
 
   return (
-    <section className="bg-slate-900 p-5 text-white">
+    <section className="on-dark bg-slate-900 p-5 text-white">
       <div className="mb-5 flex items-start justify-between gap-2">
         <div className="min-w-0">
           <h2 className="display text-xl">{t("title")}</h2>

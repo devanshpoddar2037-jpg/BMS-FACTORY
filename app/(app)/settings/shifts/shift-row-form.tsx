@@ -16,8 +16,8 @@ export function ShiftRowForm({
   return (
     <form action={action} className="space-y-2 px-4 py-3" key={shift ? undefined : state?.nonce}>
       {shift && <input type="hidden" name="id" value={shift.id} />}
-      <div className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[1fr_7rem_7rem_auto_auto]">
-        <label className="col-span-2 text-xs text-slate-500 sm:col-span-1">
+      <div className="grid grid-cols-2 items-end gap-2 sm:grid-cols-[7rem_7rem_auto_auto]">
+        <label className="col-span-full text-xs text-slate-500">
           {t("name")}
           <Input name="name" defaultValue={shift?.name} required placeholder={t("namePlaceholder")} className="mt-1" />
         </label>

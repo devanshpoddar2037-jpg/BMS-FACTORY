@@ -67,7 +67,7 @@ export function BottomNav({ items }: { items: NavItem[] }) {
   const pathname = usePathname();
   const t = useTranslations("nav");
   return (
-    <nav className="fixed inset-x-0 bottom-0 z-20 bg-slate-900 pb-[env(safe-area-inset-bottom)] lg:hidden">
+    <nav className="on-dark fixed inset-x-0 bottom-0 z-20 bg-slate-900 pb-[env(safe-area-inset-bottom)] lg:hidden">
       <div className="mx-auto grid max-w-lg" style={{ gridTemplateColumns: `repeat(${items.length}, minmax(0, 1fr))` }}>
         {items.map(({ key, href }) => {
           const Icon = icons[key];

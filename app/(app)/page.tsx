@@ -71,7 +71,7 @@ export default async function HomePage({ searchParams }: PageProps<"/">) {
                   [
                     // Only the counts that need action get a color, and only when they are not zero.
                     ["present", "text-slate-900"],
-                    ["late", counts.late > 0 ? "text-amber-600" : "text-slate-900"],
+                    ["late", counts.late > 0 ? "text-amber-700" : "text-slate-900"],
                     ["absent", counts.absent > 0 ? "text-signal" : "text-slate-900"],
                     ["on_leave", "text-slate-900"],
                     ["not_in", "text-slate-900"],

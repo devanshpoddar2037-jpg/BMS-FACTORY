@@ -21,7 +21,7 @@ export default async function AppLayout({ children }: LayoutProps<"/">) {
   return (
     <div className="min-h-dvh lg:pl-64">
       {/* Desktop sidebar: a black column, the red bar marks where you are */}
-      <aside className="fixed inset-y-0 left-0 z-20 hidden w-64 flex-col bg-slate-900 text-white lg:flex">
+      <aside className="fixed inset-y-0 left-0 z-20 on-dark hidden w-64 flex-col bg-slate-900 text-white lg:flex">
         <Link href="/" className="block border-b border-white/15 px-5 pb-5 pt-6">
           <Mark />
           <span className="mt-4 block text-sm text-white/60">{t(`roles.${me.role}`)}</span>

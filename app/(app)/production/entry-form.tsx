@@ -58,7 +58,7 @@ export function EntryForm({
           className="text-lg font-semibold"
         />
       </Field>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
         <Field label={t("date")} htmlFor="date">
           <Input id="date" name="date" type="date" required defaultValue={entry?.date ?? today} max={today} min={minDate} />
         </Field>

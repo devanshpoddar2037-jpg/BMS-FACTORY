@@ -11,7 +11,7 @@ export function LeaveForm({ today }: { today: string }) {
   const [state, action] = useActionState(requestLeave, undefined);
   return (
     <form action={action} className="space-y-3 p-4" key={state?.nonce}>
-      <div className="grid grid-cols-2 gap-3">
+      <div className="grid grid-cols-1 gap-3 min-[360px]:grid-cols-2">
         <Field label={t("from")} htmlFor="lv-from">
           <Input id="lv-from" name="fromDate" type="date" defaultValue={today} required />
         </Field>

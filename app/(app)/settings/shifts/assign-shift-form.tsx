@@ -24,8 +24,8 @@ export function AssignShiftForm({
   return (
     <form action={action} className="space-y-3 p-4" key={state?.nonce}>
       {fixedUser && people[0] && <input type="hidden" name="userId" value={people[0].id} />}
-      <div className="grid gap-3 sm:grid-cols-3">
-        <Field label={t("shift")} htmlFor={`as-shift-${fixedUser}`}>
+      <div className="grid gap-3 min-[360px]:grid-cols-2">
+        <Field label={t("shift")} htmlFor={`as-shift-${fixedUser}`} className="col-span-full">
           <Select id={`as-shift-${fixedUser}`} name="shiftId" required defaultValue="">
             <option value="" disabled>
               —

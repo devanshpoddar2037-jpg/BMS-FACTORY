@@ -47,7 +47,7 @@ export function LinkButton({
 }
 
 const fieldBase =
-  "block w-full rounded-none border-0 bg-white px-3 text-slate-900 ring-1 ring-inset ring-slate-400 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-900 disabled:bg-slate-100 disabled:text-slate-500";
+  "block w-full min-w-0 rounded-none border-0 bg-white px-3 text-slate-900 ring-1 ring-inset ring-slate-400 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-inset focus:ring-slate-900 disabled:bg-slate-100 disabled:text-slate-500";
 
 export function Input({ className, ...props }: ComponentProps<"input">) {
   return <input className={cn(fieldBase, "h-12", className)} {...props} />;

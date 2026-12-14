@@ -76,6 +76,17 @@ body {
   outline-offset: 2px;
 }
 
+/* On the black sidebar, bottom bar and panels, a black focus ring would be invisible. */
+.on-dark :focus-visible {
+  outline-color: #fff;
+}
+
+/* Native date/time boxes need their width for the value and the picker icon: keep side padding small. */
+input[type="date"],
+input[type="time"] {
+  padding-inline: 0.5rem;
+}
+
 /* Bigger, easier tap targets on phones */
 @media (pointer: coarse) {
   input,
