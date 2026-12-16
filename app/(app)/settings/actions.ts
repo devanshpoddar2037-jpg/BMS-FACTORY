@@ -10,7 +10,9 @@ import { hashPin, PIN_PATTERN, requireRole } from "@/lib/auth";
 import { audit } from "@/lib/audit";
 import { runDailyJobs } from "@/lib/jobs";
 import { fail, ok, type ActionState } from "@/lib/action-state";
-import { isUniqueViolation } from "@/lib/db-errors";
+import { isForeignKeyViolation, isUniqueViolation } from "@/lib/db-errors";
+import { deleteFiles } from "@/lib/storage";
+import { ownTaskPhotoKeys, removalInfo } from "@/lib/queries/user-removal";
 import { parseForm, zCheckbox, zDate, zHm, zId, zOptDate, zOptId, zOptText, zText } from "@/lib/validation";
 
 const admin = () => requireRole("admin");
@@ -113,6 +115,60 @@ export async function updateUser(_p: ActionState | undefined, formData: FormData
   revalidatePath("/settings/users");
   revalidatePath(`/settings/users/${data.id}`);
   return ok("saved");
+}
+
+/** Deactivate (signs them out everywhere, keeps history) or reactivate a person. */
+export async function setUserActive(_p: ActionState | undefined, formData: FormData): Promise<ActionState> {
+  const me = await admin();
+  const id = Number(formData.get("id"));
+  const active = formData.get("active") === "1";
+  if (!Number.isInteger(id)) return fail("notFound");
+  if (id === me.id) return fail("cannotDemoteSelf");
+  const db = await getDb();
+  const [u] = await db.select().from(users).where(eq(users.id, id));
+  if (!u) return fail("notFound");
+  if (u.active !== active) {
+    await db
+      .update(users)
+      .set({ active, sessionVersion: active ? u.sessionVersion : u.sessionVersion + 1 })
+      .where(eq(users.id, id));
+    await audit(me.id, "user", id, active ? "reactivate" : "deactivate");
+  }
+  revalidatePath("/settings/users");
+  revalidatePath(`/settings/users/${id}`);
+  return ok(active ? "userReactivated" : "userDeactivated", { name: u.name });
+}
+
+/**
+ * Permanently delete a person and the records that are only about them.
+ * Refused when other people's records point at them (production they logged, tasks they set for others…).
+ * The admin must type the person's Employee ID to confirm.
+ */
+export async function deleteUser(_p: ActionState | undefined, formData: FormData): Promise<ActionState> {
+  const me = await admin();
+  const id = Number(formData.get("id"));
+  const confirm = String(formData.get("confirm") ?? "").trim().toUpperCase();
+  if (!Number.isInteger(id)) return fail("notFound");
+  if (id === me.id) return fail("cannotDeleteSelf");
+  const db = await getDb();
+  const [u] = await db.select().from(users).where(eq(users.id, id));
+  if (!u) return fail("notFound");
+  if (confirm !== u.employeeId) return fail("deleteConfirmMismatch", { employeeId: u.employeeId });
+
+  const info = await removalInfo(id, db);
+  if (info.blocked) return fail("deleteBlocked");
+  const photoKeys = await ownTaskPhotoKeys(id, db);
+  try {
+    await db.delete(users).where(eq(users.id, id));
+  } catch (e) {
+    // Someone added a linked record between the check and the delete.
+    if (isForeignKeyViolation(e)) return fail("deleteBlocked");
+    throw e;
+  }
+  await deleteFiles(photoKeys);
+  await audit(me.id, "user", id, "delete", { employeeId: u.employeeId, name: u.name, role: u.role, ...info.own });
+  revalidatePath("/settings/users");
+  redirect(`/settings/users?deleted=${encodeURIComponent(u.name)}`);
 }
 
 export async function resetUserPin(_p: ActionState | undefined, formData: FormData): Promise<ActionState> {

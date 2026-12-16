@@ -122,7 +122,10 @@
     "correctionInvalid": "Choose a status and write a reason (at least 3 characters).",
     "futureDate": "You can't correct a future date.",
     "productionInvalid": "Choose a product and enter a quantity greater than 0.",
-    "productionDate": "Production can be logged for today and the last 7 days only."
+    "productionDate": "Production can be logged for today and the last 7 days only.",
+    "cannotDeleteSelf": "You can't delete your own account.",
+    "deleteConfirmMismatch": "Type the Employee ID {employeeId} exactly to confirm.",
+    "deleteBlocked": "This person can't be deleted because other people's records are linked to them. Deactivate them instead."
   },
   "success": {
     "saved": "Saved.",
@@ -136,7 +139,10 @@
     "checkedInLate": "Checked in (marked late).",
     "checkedOut": "Checked out. Thank you.",
     "leaveRequested": "Leave request sent.",
-    "productionLogged": "Saved: {quantity} {unit} of {product}."
+    "productionLogged": "Saved: {quantity} {unit} of {product}.",
+    "userDeactivated": "{name} is deactivated and signed out of all devices.",
+    "userReactivated": "{name} can sign in again.",
+    "userDeleted": "{name} was deleted permanently."
   },
   "weekdays": {
     "0": "Sun",
@@ -183,7 +189,42 @@
       "ongoing": "ongoing",
       "resetPin": "Reset PIN",
       "resetPinHint": "Sets a temporary PIN, unlocks the account and signs them out of all devices.",
-      "tempPin": "Temporary PIN"
+      "tempPin": "Temporary PIN",
+      "remove": {
+        "title": "Remove person",
+        "self": "You can't deactivate or delete your own account. Ask another admin.",
+        "deactivateTitle": "Deactivate (recommended)",
+        "deactivateHint": "They can no longer sign in and are signed out of all devices. Their attendance, tasks and production history stay in reports. You can undo this.",
+        "deactivate": "Deactivate",
+        "reactivateTitle": "Reactivate",
+        "reactivateHint": "This person is deactivated. Reactivating lets them sign in again with their current PIN.",
+        "reactivate": "Reactivate",
+        "deleteTitle": "Delete permanently",
+        "deleteHint": "Removes this person and everything that is only about them. This can't be undone.",
+        "delete": "Delete permanently…",
+        "confirmLabel": "Type {employeeId} to confirm",
+        "deleteConfirm": "Delete {name}",
+        "deleting": "Deleting…",
+        "cancel": "Cancel",
+        "blocked": "{name} can't be deleted because these records about other people are linked to them:",
+        "blockedHint": "Deactivate them instead. That stops them signing in and keeps the history correct.",
+        "own": {
+          "tasks": "{count, plural, one {# task} other {# tasks}} assigned to them, with updates and photos",
+          "attendance": "{count, plural, one {# attendance day} other {# attendance days}}",
+          "leave": "{count, plural, one {# leave request} other {# leave requests}}",
+          "shifts": "{count, plural, one {# shift assignment} other {# shift assignments}}",
+          "reports": "{count, plural, one {# person reports} other {# people report}} to them and will have no supervisor"
+        },
+        "blockers": {
+          "production": "{count, plural, one {# production entry} other {# production entries}} they logged",
+          "tasksCreated": "{count, plural, one {# task} other {# tasks}} they created for others",
+          "templatesCreated": "{count, plural, one {# repeating task} other {# repeating tasks}} they set up for others",
+          "updates": "{count, plural, one {# update} other {# updates}} they wrote on others' tasks",
+          "photos": "{count, plural, one {# photo} other {# photos}} they added to others' tasks",
+          "attendanceEdits": "{count, plural, one {# attendance correction} other {# attendance corrections}} they made",
+          "leaveReviews": "{count, plural, one {# leave request} other {# leave requests}} they approved or rejected"
+        }
+      }
     },
     "departments": {
       "title": "Departments",

@@ -8,6 +8,9 @@ import { formatDate, localDate } from "@/lib/time";
 import { Alert, Badge, Button, Card, CardHeader } from "@/components/ui";
 import { UserForm } from "../user-form";
 import { ResetPinForm } from "./reset-pin-form";
+import { RemovePerson } from "./remove-person";
+import { removalInfo } from "@/lib/queries/user-removal";
+import { requireRole } from "@/lib/auth";
 import { AssignShiftForm } from "../../shifts/assign-shift-form";
 import { deleteShiftAssignment } from "../../actions";
 
@@ -16,12 +19,13 @@ export default async function EditUserPage({ params, searchParams }: PageProps<"
   const { created } = await searchParams;
   const userId = Number(id);
   if (!Number.isInteger(userId)) notFound();
+  const me = await requireRole("admin");
   const t = await getTranslations();
   const db = await getDb();
   const [u] = await db.select().from(users).where(eq(users.id, userId));
   if (!u) notFound();
 
-  const [deps, sups, shiftRows, assignments] = await Promise.all([
+  const [deps, sups, shiftRows, assignments, removal] = await Promise.all([
     db.select({ id: departments.id, name: departments.name }).from(departments).orderBy(asc(departments.name)),
     supervisorOptions(),
     db.select().from(shifts).where(eq(shifts.active, true)).orderBy(asc(shifts.startTime)),
@@ -38,6 +42,7 @@ export default async function EditUserPage({ params, searchParams }: PageProps<"
       .innerJoin(shifts, eq(shifts.id, shiftAssignments.shiftId))
       .where(eq(shiftAssignments.userId, userId))
       .orderBy(desc(shiftAssignments.fromDate)),
+    removalInfo(userId, db),
   ]);
   const today = localDate();
   const locale = u.language;
@@ -48,6 +53,7 @@ export default async function EditUserPage({ params, searchParams }: PageProps<"
       <Card className="max-w-3xl">
         <CardHeader title={u.name} sub={u.employeeId} />
         <UserForm
+          key={`${u.active}`}
           user={{ ...u, role: u.role }}
           departments={deps}
           supervisors={sups}
@@ -93,6 +99,18 @@ export default async function EditUserPage({ params, searchParams }: PageProps<"
           <ResetPinForm userId={u.id} />
         </Card>
       </div>
+
+      <Card className="max-w-3xl">
+        <CardHeader title={t("settings.users.remove.title")} />
+        <RemovePerson
+          userId={u.id}
+          employeeId={u.employeeId}
+          name={u.name}
+          active={u.active}
+          isSelf={u.id === me.id}
+          info={removal}
+        />
+      </Card>
     </div>
   );
 }
