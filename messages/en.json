@@ -142,7 +142,8 @@
     "productionLogged": "Saved: {quantity} {unit} of {product}.",
     "userDeactivated": "{name} is deactivated and signed out of all devices.",
     "userReactivated": "{name} can sign in again.",
-    "userDeleted": "{name} was deleted permanently."
+    "userDeleted": "{name} was deleted permanently.",
+    "pinGenerated": "Temporary PIN for {name}: {pin}"
   },
   "weekdays": {
     "0": "Sun",
@@ -188,7 +189,7 @@
       "current": "Current",
       "ongoing": "ongoing",
       "resetPin": "Reset PIN",
-      "resetPinHint": "Sets a temporary PIN, unlocks the account and signs them out of all devices.",
+      "resetPinHint": "Type a temporary PIN, or press Generate PIN to get a random one. This unlocks the account and signs them out of all devices.",
       "tempPin": "Temporary PIN",
       "remove": {
         "title": "Remove person",
@@ -224,7 +225,11 @@
           "attendanceEdits": "{count, plural, one {# attendance correction} other {# attendance corrections}} they made",
           "leaveReviews": "{count, plural, one {# leave request} other {# leave requests}} they approved or rejected"
         }
-      }
+      },
+      "generatePin": "Generate PIN",
+      "generating": "Generating…",
+      "generatedFor": "New temporary PIN for {name}:",
+      "generatedHint": "Tell them this PIN in person. It is shown only once. They'll choose their own PIN when they sign in."
     },
     "departments": {
       "title": "Departments",

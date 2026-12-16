@@ -142,7 +142,8 @@
     "productionLogged": "सेव हुआ: {product} — {quantity} {unit}।",
     "userDeactivated": "{name} निष्क्रिय कर दिए गए और सभी डिवाइस से साइन आउट हो गए।",
     "userReactivated": "{name} अब फिर से साइन इन कर सकते हैं।",
-    "userDeleted": "{name} को स्थायी रूप से हटा दिया गया।"
+    "userDeleted": "{name} को स्थायी रूप से हटा दिया गया।",
+    "pinGenerated": "{name} के लिए अस्थायी PIN: {pin}"
   },
   "weekdays": {
     "0": "रवि",
@@ -188,7 +189,7 @@
       "current": "मौजूदा",
       "ongoing": "जारी",
       "resetPin": "PIN रीसेट करें",
-      "resetPinHint": "अस्थायी PIN सेट करता है, खाता अनलॉक करता है और सभी डिवाइस से लॉग आउट करता है।",
+      "resetPinHint": "अस्थायी PIN लिखें, या कोई भी PIN पाने के लिए PIN बनाएँ दबाएँ। इससे खाता अनलॉक होगा और सभी डिवाइस से लॉग आउट होगा।",
       "tempPin": "अस्थायी PIN",
       "remove": {
         "title": "व्यक्ति हटाएँ",
@@ -224,7 +225,11 @@
           "attendanceEdits": "उनके द्वारा किए गए {count} हाज़िरी सुधार",
           "leaveReviews": "उनके द्वारा मंज़ूर या अस्वीकार किए गए {count} छुट्टी अनुरोध"
         }
-      }
+      },
+      "generatePin": "PIN बनाएँ",
+      "generating": "बनाया जा रहा है…",
+      "generatedFor": "{name} के लिए नया अस्थायी PIN:",
+      "generatedHint": "यह PIN उन्हें खुद बताएँ। यह केवल एक बार दिखेगा। साइन इन करने पर वे अपना PIN चुनेंगे।"
     },
     "departments": {
       "title": "विभाग",

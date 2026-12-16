@@ -1,5 +1,6 @@
 "use server";
 
+import { randomInt } from "node:crypto";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { eq, inArray } from "drizzle-orm";
@@ -171,10 +172,24 @@ export async function deleteUser(_p: ActionState | undefined, formData: FormData
   redirect(`/settings/users?deleted=${encodeURIComponent(u.name)}`);
 }
 
+/** A random 6-digit PIN that isn't one of the easy-to-guess ones the change-PIN form refuses. */
+function randomPin(): string {
+  for (;;) {
+    const pin = String(randomInt(0, 1_000_000)).padStart(6, "0");
+    if (!/^(\d)\1+$/.test(pin) && pin !== "123456") return pin;
+  }
+}
+
+/**
+ * Reset a person's PIN to a temporary one: either typed by the admin, or generated when the form sends
+ * generate=1 (the generated PIN is returned once so the admin can tell the person; it is never stored readable).
+ * Unlocks the account, signs them out everywhere and makes them choose a new PIN at next sign-in.
+ */
 export async function resetUserPin(_p: ActionState | undefined, formData: FormData): Promise<ActionState> {
   const me = await admin();
   const id = Number(formData.get("id"));
-  const pin = String(formData.get("pin") ?? "");
+  const generate = formData.get("generate") === "1";
+  const pin = generate ? randomPin() : String(formData.get("pin") ?? "");
   if (!Number.isInteger(id) || !PIN_PATTERN.test(pin)) return fail("pinFormat");
   const db = await getDb();
   const [u] = await db.select().from(users).where(eq(users.id, id));
@@ -189,8 +204,8 @@ export async function resetUserPin(_p: ActionState | undefined, formData: FormDa
       sessionVersion: u.sessionVersion + 1,
     })
     .where(eq(users.id, id));
-  await audit(me.id, "user", id, "reset_pin");
-  return ok("pinReset", { name: u.name });
+  await audit(me.id, "user", id, "reset_pin", { generated: generate });
+  return generate ? ok("pinGenerated", { name: u.name, pin }) : ok("pinReset", { name: u.name });
 }
 
 const assignSchema = z.object({
